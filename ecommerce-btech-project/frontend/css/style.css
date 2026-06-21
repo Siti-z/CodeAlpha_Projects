@@ -1,0 +1,399 @@
+/* =========================================
+   1. VARIABLES & SETUP (AURA BRAND)
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Brand Colors */
+    --primary: #1A2B4C;       /* Deep Navy */
+    --accent: #D4AF37;        /* Gold */
+    --accent-hover: #bda032;  /* Darker Gold */
+    --bg-color: #FFFFFF;      /* Pure White */
+    --surface: #F8F9FA;       /* Off-white for sections */
+    --text-main: #222222;     /* Dark Charcoal */
+    --text-muted: #666666;    /* Medium Gray */
+    --border: #EAEAEA;        /* Light Gray Borders */
+    --danger: #e74c3c;
+    --success: #2ecc71;
+    
+    /* UI Elements */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 2px 8px rgba(26, 43, 76, 0.05);
+    --shadow-md: 0 8px 24px rgba(26, 43, 76, 0.08);
+    --shadow-hover: 0 12px 32px rgba(26, 43, 76, 0.12);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul { list-style: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* =========================================
+   2. NAVBAR & LOGO
+========================================= */
+nav {
+    background-color: var(--bg-color);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+    border-bottom: 1px solid var(--border);
+}
+nav.scrolled {
+    padding: 12px 0;
+    box-shadow: var(--shadow-md);
+    border-bottom: transparent;
+}
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+
+/* CSS Wordmark Logo */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.logo span { color: var(--accent); }
+
+nav ul { display: flex; gap: 30px; align-items: center; font-weight: 500; font-size: 0.95rem; }
+nav ul li a:hover { color: var(--accent); }
+
+/* Cart Badge */
+.cart-link { position: relative; display: flex; align-items: center; gap: 5px; }
+.cart-badge {
+    background-color: var(--accent);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+/* =========================================
+   3. BUTTONS & INPUTS
+========================================= */
+button, .btn {
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+button:hover, .btn:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+.danger-btn { background-color: transparent; border: 1px solid var(--danger); color: var(--danger); }
+.danger-btn:hover { background-color: var(--danger); color: #fff; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background: var(--surface);
+}
+input:focus { outline: none; border-color: var(--accent); background: var(--bg-color); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1); }
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+.hero {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg-color) 100%);
+    padding: 80px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+.hero h2 { font-size: 3rem; color: var(--primary); margin-bottom: 16px; font-weight: 700; letter-spacing: -1px; }
+.hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 32px auto; }
+.hero .btn { padding: 14px 32px; font-size: 1.05rem; }
+
+/* =========================================
+   5. PRODUCT CARDS (MODERN GRID)
+========================================= */
+.section-title { font-size: 2rem; color: var(--primary); margin: 60px 0 30px; font-weight: 600; text-align: center; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+    margin-bottom: 80px;
+}
+.card {
+    background: var(--bg-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* For Intersection Observer Fade */
+    opacity: 0;
+    transform: translateY(20px);
+}
+.card.visible { opacity: 1; transform: translateY(0); }
+.card:hover { border-color: transparent; box-shadow: var(--shadow-hover); transform: translateY(-5px); }
+
+.img-wrapper { position: relative; overflow: hidden; border-radius: var(--radius-sm); margin-bottom: 20px; background: var(--surface); padding: 20px; }
+.card img { width: 100%; height: 220px; object-fit: contain; transition: transform 0.5s ease; }
+.card:hover img { transform: scale(1.08); }
+
+.badge { position: absolute; top: 10px; left: 10px; background: var(--primary); color: #fff; font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; z-index: 2; }
+.stars { color: var(--accent); font-size: 0.85rem; margin-bottom: 8px; }
+
+.card h3 { font-size: 1.1rem; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+.card p { font-size: 1.25rem; color: var(--text-main); font-weight: 700; margin-bottom: 20px; }
+.card button { width: 100%; margin-top: auto; }
+
+/* =========================================
+   6. CART & CHECKOUT PAGE
+========================================= */
+.cart-wrapper { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin: 40px 0 80px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border); transition: var(--transition); }
+.cart-item:hover { background: var(--surface); }
+.cart-item-info h4 { color: var(--primary); font-size: 1.1rem; }
+.cart-item-info p { color: var(--text-muted); font-weight: 500; margin-top: 5px; }
+
+.cart-summary {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: var(--radius-md);
+    position: sticky;
+    top: 100px;
+    border: 1px solid var(--border);
+}
+.cart-total { font-size: 1.5rem; font-weight: 700; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 20px; }
+
+/* =========================================
+   7. TOAST NOTIFICATIONS
+========================================= */
+#toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.toast.show { transform: translateX(0); opacity: 1; }
+.toast.success { border-left: 4px solid var(--accent); }
+.toast.error { border-left: 4px solid var(--danger); }
+
+/* =========================================
+   8. FOOTER
+========================================= */
+footer { background: var(--primary); color: #fff; padding: 60px 0 30px; margin-top: 80px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+.footer-logo { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; color: #fff; margin-bottom: 15px; }
+.footer-logo span { color: var(--accent); }
+.footer-links h4 { color: var(--accent); margin-bottom: 15px; font-size: 1.1rem; }
+.footer-links li { margin-bottom: 10px; color: #cbd5e1; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; color: #94a3b8; font-size: 0.9rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cart-wrapper { grid-template-columns: 1fr; }
+    nav ul { gap: 15px; }
+    .hero h2 { font-size: 2.2rem; }
+}
+/* =========================================
+   9. AUTHENTICATION PAGES (SPLIT SCREEN)
+========================================= */
+.auth-body {
+    background: linear-gradient(135deg, var(--surface) 0%, #e2e8f0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--bg-color);
+    width: 100%;
+    max-width: 950px;
+    min-height: 600px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hover);
+    display: flex;
+    overflow: hidden;
+}
+
+/* Left Side - Deep Navy Branding */
+.auth-left {
+    flex: 1;
+    background: var(--primary);
+    color: #fff;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative Gold Circle */
+.auth-left::before {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+}
+
+.auth-left h1 {
+    font-size: 3rem;
+    color: var(--bg-color);
+    margin-bottom: 20px;
+}
+
+.auth-left h1 span {
+    color: var(--accent);
+}
+
+.auth-left p {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+/* Right Side - The Form */
+.auth-right {
+    flex: 1.2;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-right h2 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.auth-right p.subtitle {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.auth-form .form-group {
+    margin-bottom: 24px;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--primary);
+}
+
+.auth-form button {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.auth-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.auth-footer a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .auth-card {
+        flex-direction: column;
+    }
+    .auth-left {
+        display: none; /* Hide the visual side on small phones to save space */
+    }
+    .auth-right {
+        padding: 40px 24px;
+    }
+}
+/* =========================================
+   10. DARK MODE THEME
+========================================= */
+body.dark-mode {
+    --primary: #D4AF37;       /* Gold takes over as the primary accent */
+    --accent: #FFFFFF;        /* White accents */
+    --bg-color: #0F172A;      /* Deep Slate/Navy background */
+    --surface: #1E293B;       /* Elevated Card background */
+    --text-main: #F8FAFC;     /* Light text */
+    --text-muted: #94A3B8;    /* Muted text */
+    --border: #334155;        /* Darker borders */
+}
+
+/* Specific Adjustments for Dark Mode */
+body.dark-mode button, 
+body.dark-mode .btn {
+    color: #0F172A; /* Dark text on gold buttons for contrast */
+    font-weight: 700;
+}
+body.dark-mode .danger-btn {
+    background: transparent;
+    color: var(--danger);
+}
+body.dark-mode .danger-btn:hover {
+    background: var(--danger);
+    color: #fff;
+}
+body.dark-mode footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+}
+body.dark-mode .auth-left {
+    background-color: var(--surface);
+}
+body.dark-mode .auth-body {
+    background: var(--bg-color);
+}

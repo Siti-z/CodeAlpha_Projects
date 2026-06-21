@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AURA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-card">
+        <div class="auth-left">
+            <a href="index.html" class="logo" style="color: white; text-decoration: none;">AURA<span>.</span></a>
+            <div>
+                <h1 style="color: white;">Join the<br>Club.</h1>
+                <p>Create an account to track your orders, save your favorite tech, and checkout faster than ever.</p>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <h2>Create Account</h2>
+            <p class="subtitle">Fill in your details to get started.</p>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a secure password" required minlength="6">
+                </div>
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Sign in instead</a>.
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/app.js"></script>
+    <script>
+        // Standard Vanilla JS Register Logic
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await res.json();
+                
+                if (res.ok) {
+                    localStorage.setItem('user', JSON.stringify(data));
+                    showToast('Account created successfully!', 'success');
+                    setTimeout(() => window.location.href = 'index.html', 1500);
+                } else {
+                    showToast(data.message || 'Registration failed', 'error');
+                }
+            } catch (err) {
+                showToast('Server error. Please try again.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
